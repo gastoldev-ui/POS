@@ -166,7 +166,24 @@ Actualizar este cuadro cada semana o al terminar una fase.
 
 ---
 
-## 6. Cómo llevar constancia en el día a día
+## 6. Decisión sobre impresión térmica en caja
+
+**Requisito:** La caja (cliente) debe imprimir el ticket en su impresora térmica USB local, no el servidor.
+
+**Restricción clave:** Un navegador web **no tiene acceso directo a puertos USB** por seguridad. No se puede imprimir directo desde React/JS a una impresora USB sin un intermediario.
+
+| Opción | Descripción | Complejidad | ¿Para ahora? |
+|--------|-------------|-------------|--------------|
+| Middleware local en cada caja | Servicio pequeño (Node/Python) expuesto en `localhost:XXXX` que recibe el ticket por HTTP e imprime por USB con `node-thermal-printer` o similar. | Media | ✅ Recomendada para Fase 0/1 |
+| Electron en cada caja | App de escritorio con acceso directo a USB y `node-thermal-printer`. | Media-alta | ⏳ Fase 6 o posterior |
+| Impresora de red/WiFi | La impresora se conecta a la red y el servidor imprime por TCP/IP. | Baja (hardware) | ⏳ Si cambian de impresora |
+| `window.print()` del navegador | Genera ticket en HTML y envía a impresora default del SO. | Baja | ⚠️ Poco control sobre ancho/corte térmico |
+
+**Recomendación:** Empezar con navegador + middleware local en la caja para impresión USB. Así no necesitás Electron todavía, y cada caja imprime su propio ticket. El servidor solo guarda la venta y coordina.
+
+---
+
+## 7. Cómo llevar constancia en el día a día
 
 Dado que es un proyecto que crece, se recomiendan estos hábitos simples:
 

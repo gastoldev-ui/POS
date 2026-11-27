@@ -136,6 +136,15 @@ Cuando esté listo, se pasa a la **Fase 0** (backend conectado a MariaDB).
 
 ---
 
+## Impresión térmica en cajas (nota importante)
+
+- El navegador **no imprime directo a USB** por seguridad.
+- Si la caja debe imprimir su propio ticket por USB local, se necesita un **middleware local** en cada caja (pequeño servicio HTTP en `localhost` que reciba el ticket e imprima con `node-thermal-printer`).
+- Alternativa para después: Electron en cada caja, que tiene acceso directo a Node.js y USB.
+- No resolver esto en la Fase 0; asumí que el servidor imprime o que se agrega middleware en Fase 1.
+
+---
+
 ## 10. Si se corta la conversación o cambiás de agente
 
 Leé este archivo (`docs/AGENTE.md`) y luego `docs/PLANIFICACION.md`. Con eso tenés suficiente contexto para continuar sin perder el hilo.
