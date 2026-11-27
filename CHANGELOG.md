@@ -22,9 +22,11 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ### Pendiente
 - Definir ORM (candidato: Prisma) para acceso a MariaDB
-- Crear esquema SQL inicial
 - Script de migración JSON → MariaDB
 - Middleware de impresión térmica local en cada caja (USB)
+
+### En curso
+- Fase 0: Instalar MariaDB, conectar backend y frontend por red LAN
 
 ### Decidido
 - Impresión térmica: la caja imprime su propio ticket por USB local mediante middleware local (no directo desde el navegador). Electron se deja como opción para Fase 6.

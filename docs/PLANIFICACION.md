@@ -143,7 +143,7 @@ Actualizar este cuadro cada semana o al terminar una fase.
 
 | Fase | Planificado | Hecho | Pendiente | Mejoras / notas |
 |------|-------------|-------|-----------|-----------------|
-| Fase 0 — Infraestructura | ✅ | ⬜ | ⬜ | Servidor MariaDB, IP fija, red LAN |
+| Fase 0 — Infraestructura | ✅ | 🔄 | ⬜ | Servidor MariaDB, IP fija, red LAN |
 | Fase 1 — Migración JSON → MariaDB | ✅ | ⬜ | ⬜ | Esquema SQL, script de migración |
 | Fase 2 — Usuarios, roles, empresa | ✅ | ⬜ | ⬜ | Login, CUIT, condición IVA, puntos de venta |
 | Fase 3 — Ventas y caja operativa | ✅ | ⬜ | ⬜ | Stock, tickets, pagos, arqueo, historial |

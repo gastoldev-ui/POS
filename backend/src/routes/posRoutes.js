@@ -195,4 +195,18 @@ router.get("/resumen-dia", (req, res) => {
   }
 });
 
+// ==================== PRUEBA DE CONEXIÓN A MARIADB ====================
+router.get("/productos-test", async (req, res) => {
+  try {
+    const pool = await import("../db.js");
+    const [rows] = await pool.default.query(
+      "SELECT id, sku, nombre, precio_venta, stock FROM productos WHERE activo = 1 LIMIT 10"
+    );
+    res.json({ success: true, productos: rows, fuente: "mariadb" });
+  } catch (e) {
+    console.error("❌ [productos-test]", e.message);
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
 export default router;
