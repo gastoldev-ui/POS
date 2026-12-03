@@ -8,6 +8,7 @@ import { fileURLToPath } from "url";
 import posRoutes from "./src/routes/posRoutes.js";
 import catalogoMaestroRoutes from "./src/routes/catalogoMaestroRoutes.js";
 import importarRoutes from "./src/routes/importarRoutes.js";
+import configRoutes from "./src/routes/configRoutes.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -39,6 +40,7 @@ app.use(
 app.use("/api/pos", posRoutes);
 app.use("/api/catalogo-maestro", catalogoMaestroRoutes);
 app.use("/api/importar", importarRoutes);
+app.use("/api/config/impresora", configRoutes);
 
 // ==================== HEALTH ====================
 
@@ -65,5 +67,6 @@ app.listen(PORT, () => {
   console.log(`   · /api/pos               → ventas + arqueo + tickets`);
   console.log(`   · /api/catalogo-maestro  → CRUD del catálogo`);
   console.log(`   · /api/importar          → preview + confirmar Excel`);
+  console.log(`   · /api/config/impresora  → configuración de impresora térmica`);
   console.log(`   · /img/productos         → imágenes locales`);
 });

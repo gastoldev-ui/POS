@@ -4,11 +4,13 @@ import CatalogoAdmin from "../components/admin/CatalogoAdmin";
 import ProductoEditorModal from "../components/admin/ProductoEditorModal";
 import DropzoneImport from "../components/admin/DropzoneImport";
 import HistorialImportaciones from "../components/admin/HistorialImportaciones";
+import ConfigImpresora from "./ConfigImpresora";
 
 const TABS = [
   { id: "catalogo", label: "📦 Catálogo" },
   { id: "importar", label: "📥 Importar Excel" },
   { id: "historial", label: "🕑 Historial" },
+  { id: "impresora", label: "🖨️ Impresora" },
 ];
 
 export default function Admin({ onVolverAlPOS }) {
@@ -198,6 +200,8 @@ export default function Admin({ onVolverAlPOS }) {
         {tab === "historial" && (
           <HistorialImportaciones productos={catalogo.productos} />
         )}
+
+        {tab === "impresora" && <ConfigImpresora />}
       </main>
 
       {modal && (
