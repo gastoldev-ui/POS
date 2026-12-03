@@ -1,12 +1,12 @@
 // frontend/src/services/configApi.js
-import { api } from "../api/client.js";
+import { api, get, post, put } from "../api/client.js";
 
 /**
  * Wrappers para la configuración de la impresora térmica.
  */
 
 export async function configImpresoraGet() {
-  const data = await api.get("/config/impresora");
+  const data = await get("/config/impresora");
   if (!data?.success) {
     throw new Error(data?.error || "No se pudo obtener la configuración");
   }
@@ -14,7 +14,7 @@ export async function configImpresoraGet() {
 }
 
 export async function configImpresoraPut(config) {
-  const data = await api.put("/config/impresora", config);
+  const data = await put("/config/impresora", config);
   if (!data?.success) {
     throw new Error(data?.error || "No se pudo guardar la configuración");
   }
@@ -22,7 +22,7 @@ export async function configImpresoraPut(config) {
 }
 
 export async function configImpresoraProbar() {
-  const data = await api.post("/config/impresora/probar");
+  const data = await post("/config/impresora/probar");
   if (!data?.success) {
     throw new Error(data?.error || "No se pudo imprimir el ticket de prueba");
   }
@@ -30,7 +30,7 @@ export async function configImpresoraProbar() {
 }
 
 export async function configImpresoraEstado() {
-  const data = await api.get("/config/impresora/estado");
+  const data = await get("/config/impresora/estado");
   if (!data?.success) {
     throw new Error(data?.error || "No se pudo obtener el estado");
   }

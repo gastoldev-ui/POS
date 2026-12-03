@@ -493,24 +493,24 @@ export default function ConfigImpresora() {
 
               {/* Items */}
               <div className="mb-2">Producto de prueba 1</div>
-              <div className="justify-between mb-1">
+              <div className="flex justify-between mb-1">
                 <span>1 x $1.000,00</span>
                 <span>$1.000,00</span>
               </div>
               <div className="mb-2">Producto con nombre largo para probar ajuste</div>
-              <div className="justify-between mb-1">
+              <div className="flex justify-between mb-1">
                 <span>2 x $500,00</span>
                 <span>$1.000,00</span>
               </div>
 
               <div className="border-t border-slate-400 mt-2 mb-2"></div>
-              <div className="font-bold justify-between">
+              <div className="font-bold flex justify-between">
                 <span>TOTAL</span>
                 <span>$2.000,00</span>
               </div>
 
               <div className="border-b border-slate-400 mt-2 mb-2"></div>
-              <div className="justify-between text-[10px]">
+              <div className="flex justify-between text-[10px]">
                 <span>Efectivo</span>
                 <span>$2.000,00</span>
               </div>

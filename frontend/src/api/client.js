@@ -70,6 +70,12 @@ function conFecha(path, fecha) {
 }
 
 export const api = {
+  // ==================== GENÉRICOS (usados por configApi y futuros) ====================
+  get,
+  post,
+  put,
+  del,
+
   // ==================== POS (ventas, arqueo, tickets) ====================
   posVenta: (ticket, opts) => post("/pos/venta", ticket, opts),
   posCerrarCaja: (montoInicial, efectivoDeclarado) =>
