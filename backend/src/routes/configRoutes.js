@@ -4,7 +4,7 @@ import {
   leerConfigImpresora,
   guardarConfigImpresora,
 } from "../services/configService.js";
-import { imprimirTicket } from "../services/printerService.js";
+import { imprimirTicket, calibrarImpresora } from "../services/printerService.js";
 
 const router = Router();
 
@@ -22,30 +22,48 @@ router.get("/", (req, res) => {
 router.put("/", (req, res) => {
   try {
     const config = req.body || {};
-    if (typeof config.activo !== "undefined") {
-      config.activo = config.activo === true || config.activo === "true";
+
+    // Booleanos
+    const booleanos = [
+      "activo",
+      "mostrarLogo",
+      "mostrarFechaTicket",
+      "corteAutomatico",
+      "mostrarNumeroTicket",
+      "mostrarPrecioUnitario",
+      "mostrarSubtotalItem",
+      "mostrarPagos",
+      "mostrarVuelto",
+      "totalNegrita",
+      "ajustarFuenteAuto",
+    ];
+    for (const campo of booleanos) {
+      if (typeof config[campo] !== "undefined") {
+        config[campo] = config[campo] === true || config[campo] === "true";
+      }
     }
-    if (typeof config.mostrarLogo !== "undefined") {
-      config.mostrarLogo =
-        config.mostrarLogo === true || config.mostrarLogo === "true";
-    }
-    if (typeof config.mostrarFechaTicket !== "undefined") {
-      config.mostrarFechaTicket =
-        config.mostrarFechaTicket === true ||
-        config.mostrarFechaTicket === "true";
-    }
-    if (typeof config.corteAutomatico !== "undefined") {
-      config.corteAutomatico =
-        config.corteAutomatico === true || config.corteAutomatico === "true";
-    }
-    if (config.caracteresPorLinea) {
-      config.caracteresPorLinea = Number(config.caracteresPorLinea) || 32;
+
+    // Numéricos
+    if (config.caracteresPorLinea !== undefined) {
+      config.caracteresPorLinea = Math.min(
+        80,
+        Math.max(8, Number(config.caracteresPorLinea) || 32),
+      );
     }
     if (config.lineasAntes !== undefined) {
       config.lineasAntes = Number(config.lineasAntes) || 0;
     }
     if (config.lineasDespues !== undefined) {
-      config.lineasDespues = Number(config.lineasDespues) || 2;
+      config.lineasDespues = Number(config.lineasDespues) || 0;
+    }
+    if (config.copias !== undefined) {
+      config.copias = Math.min(10, Math.max(1, Number(config.copias) || 1));
+    }
+    if (config.tamanoFuente !== undefined) {
+      config.tamanoFuente = Math.min(
+        20,
+        Math.max(5, Number(config.tamanoFuente) || 9),
+      );
     }
 
     const guardada = guardarConfigImpresora(config);
@@ -58,7 +76,8 @@ router.put("/", (req, res) => {
 // ==================== POST /api/config/impresora/probar ====================
 router.post("/probar", async (req, res) => {
   try {
-    const configGuardada = leerConfigImpresora();
+    // Usa los valores actuales del formulario si vienen; si no, los guardados.
+    const configGuardada = { ...leerConfigImpresora(), ...(req.body || {}) };
 
     const ticketPrueba = {
       id: "T-00000",
@@ -85,17 +104,46 @@ router.post("/probar", async (req, res) => {
   }
 });
 
+// ==================== POST /api/config/impresora/calibrar ====================
+// Detecta cuántos caracteres entran en el ancho del papel para la fuente y
+// tamaño indicados, sin imprimir. Acepta overrides por body.
+router.post("/calibrar", async (req, res) => {
+  try {
+    const config = { ...leerConfigImpresora(), ...(req.body || {}) };
+    const resultado = await calibrarImpresora(config);
+    if (resultado.success) {
+      res.json({ success: true, ...resultado });
+    } else {
+      res
+        .status(500)
+        .json({ success: false, error: resultado.error || "Error al calibrar" });
+    }
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
 // ==================== GET /api/config/impresora/estado ====================
 router.get("/estado", (req, res) => {
   try {
     const config = leerConfigImpresora();
-    const configurada = Boolean(config.interfaz && config.activo);
+    const metodo = config.metodo || "directo";
+    const configurada = Boolean(
+      config.activo &&
+        (metodo === "windows"
+          ? config.impresoraWindows
+          : metodo === "auto"
+            ? config.interfaz || config.impresoraWindows
+            : config.interfaz),
+    );
     res.json({
       success: true,
       configurada,
       activo: config.activo,
       tipo: config.tipo,
+      metodo,
       interfaz: config.interfaz,
+      impresoraWindows: config.impresoraWindows,
       anchoPapel: config.anchoPapel,
       mensaje: configurada
         ? "Impresora configurada"

@@ -15,17 +15,41 @@ const CONFIG_PATH = path.join(CONFIG_DIR, 'impresora.json');
 const CONFIG_DEFECTO = {
   activo: true,
   tipo: 'EPSON', // EPSON | STAR | Generica
-  interfaz: '', // tcp://192.168.1.50:9100 | /dev/usb/lp0 | /dev/ttyS0
+  metodo: 'directo', // directo | windows | auto
+  interfaz: '', // tcp://192.168.1.50:9100 | /dev/usb/lp0 | /dev/ttyS0 (solo directo)
+  impresoraWindows: '', // nombre de la cola de Windows, ej: "POS58 Printer" (solo windows/auto)
   anchoPapel: '58mm', // 58mm | 80mm | personalizado
   caracteresPorLinea: 32,
   juegoCaracteres: 'PC850_MULTILINGUAL',
   mostrarLogo: false,
   logoBase64: null,
   logoNombre: null,
+  // Datos del comercio
   nombreComercio: 'DULCE REINO',
+  direccion: '',
+  telefono: '',
+  cuit: '',
+  lineaExtra: '',
+  alineacionEncabezado: 'centro', // centro | izquierda
   subtitulo: 'Ticket de Venta',
   pieTicket: '¡Gracias por su compra!',
+  leyendaLegal: '',
+  // Contenido del ticket
   mostrarFechaTicket: true,
+  formatoFecha: 'dd/mm/aaaa hh:mm', // dd/mm/aaaa hh:mm | dd/mm/aaaa | hh:mm
+  mostrarNumeroTicket: true,
+  prefijoNumeroTicket: 'T-',
+  mostrarPrecioUnitario: true,
+  mostrarSubtotalItem: true,
+  mostrarPagos: true,
+  mostrarVuelto: true,
+  // Formato
+  fuenteTicket: 'Consolas', // Consolas | Courier New
+  tamanoFuente: 9, // puntos (solo Windows/GDI)
+  ajustarFuenteAuto: true, // achica la fuente si la línea no entra
+  separador: 'guiones', // guiones | asteriscos | doble | ninguno
+  totalNegrita: true,
+  copias: 1,
   lineasAntes: 0,
   lineasDespues: 2,
   corteAutomatico: true,

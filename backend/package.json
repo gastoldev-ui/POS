@@ -10,14 +10,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.16.1",
-      "onFail": "download"
-    }
-  },
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "npm@12.2.3",
   "type": "module",
   "dependencies": {
     "cors": "^2.8.6",
